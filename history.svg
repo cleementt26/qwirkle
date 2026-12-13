@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 105">
+  <defs>
+    <g id="tile">
+      <rect x="-28" y="-24" width="56" height="56" rx="10" fill="#141518"/>
+      <rect x="-28" y="-28" width="56" height="56" rx="10" fill="#2b2c32" stroke="#18191d" stroke-width="1.5"/>
+      <path d="M-25 7v-25q0-7 7-7h34" fill="none" stroke="#494a50" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <ellipse cx="90" cy="93" rx="65" ry="5" fill="#efede8"/>
+  <g transform="translate(46 57) rotate(-17)">
+    <use href="#tile"/>
+    <circle r="16" fill="#ffcf42"/>
+  </g>
+  <g transform="translate(134 57) rotate(17)">
+    <use href="#tile"/>
+    <path d="M0-21 5-12 15-15 12-5 21 0 12 5 15 15 5 12 0 21-5 12-15 15-12 5-21 0-12-5-15-15-5-12Z" fill="#ff7564"/>
+  </g>
+  <g transform="translate(90 45) rotate(-4)">
+    <use href="#tile"/>
+    <path d="M0-13C12-27 27-12 13 0 27 12 12 27 0 13-12 27-27 12-13 0-27-12-12-27 0-13Z" fill="#63e0b8"/>
+  </g>
+  <path d="M51 12 46 5M43 18 34 15M126 17l5-8M134 22l9-3" stroke="#202124" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M15 22q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8" fill="#ae8bf5"/>
+  <path d="M161 21q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7" fill="#ffbd31"/>
+</svg>

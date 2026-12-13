@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Compteur de points pour vos parties de Qwirkle à quatre joueurs ou plus. Noms, historique des coups, bonus et classement.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preload" href="Poppins_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <title>Qwirkle · Compteur de points</title>
+  <script defer src="score.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <div class="brand"><img src="logo.svg" alt="" width="38" height="38">Qwirkle</div>
+      <nav aria-label="Partie">
+        <button data-action="rules" class="quiet" title="Règles de comptage" aria-label="Règles de comptage"><span data-icon="book"></span><span class="wide">Règles</span></button>
+        <button data-action="new" class="outline"><span data-icon="reset"></span>Nouvelle partie</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="app">
+    <div class="section-head">
+      <h1 id="page-title">Tableau des scores</h1>
+      <span class="round" id="round"></span>
+      <button id="add-player" aria-label="Ajouter un joueur" data-action="add" class="quiet"><span data-icon="userplus"></span><span>Ajouter<span class="wide"> un joueur</span></span></button>
+    </div>
+    <section class="players" id="players" aria-label="Scores des joueurs"></section>
+    <div class="play-grid">
+      <section class="panel counter" id="counter" aria-label="Saisie du tour">
+        <div class="panel-head">
+          <h2 id="current"></h2>
+          <button data-action="skip" class="small-quiet">Passer<span data-icon="skip"></span></button>
+        </div>
+        <div class="stepper">
+          <button class="step" data-action="step" data-value="-1" aria-label="Retirer un point"><span data-icon="minus"></span></button>
+          <label class="input-group">
+            <span class="score-box"><span id="sizer" aria-hidden="true">0</span><input id="points" inputmode="numeric" enterkeyhint="done" type="text" autocomplete="off" maxlength="3" aria-label="Points du coup" value="0"></span>
+            <span class="units">pts</span>
+          </label>
+          <button class="step" data-action="step" data-value="1" aria-label="Ajouter un point"><span data-icon="plus"></span></button>
+        </div>
+        <div class="quick-points" id="shortcuts" aria-label="Ajout rapide"></div>
+        <div class="turn-buttons">
+          <button class="bonus" data-action="qwirkle" title="Ajouter 12 points, bonus compris"><span data-icon="sparkles"></span>Qwirkle <span>+12</span></button>
+          <button class="primary" data-action="validate"><span data-icon="check"></span>Valider<span class="wide"> le tour</span></button>
+        </div>
+      </section>
+      <section id="results" class="panel results" hidden></section>
+      <section class="panel history" aria-labelledby="history-title">
+        <div class="panel-head">
+          <h2 id="history-title"><span data-icon="history"></span>Historique</h2>
+          <button data-action="undo" id="undo" class="small-quiet"><span data-icon="undo"></span>Annuler</button>
+        </div>
+        <div id="history-content"></div>
+      </section>
+    </div>
+    <div class="footer"><button data-action="finish" id="finish" class="quiet"><span data-icon="flag"></span>Terminer la partie</button></div>
+    <p id="storage-note" role="status" hidden>Ce navigateur bloque la sauvegarde. Garde cette page ouverte pendant la partie.</p>
+  </main>
+  <div id="announce" class="sr" aria-live="polite"></div>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="modal" aria-labelledby="modal-heading"></dialog>
+</body>
+</html>
